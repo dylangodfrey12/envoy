@@ -1,12 +1,12 @@
-# opa-envoy-plugin
+# envoy-plugin
 
-[![Build Status](https://github.com/open-policy-agent/opa-envoy-plugin/actions/workflows/checks.yaml/badge.svg?branch=main)](https://github.com/open-policy-agent/opa-envoy-plugin/actions) [![Go Report Card](https://goreportcard.com/badge/github.com/open-policy-agent/opa-envoy-plugin)](https://goreportcard.com/report/github.com/open-policy-agent/opa-envoy-plugin)
+[![Build Status](https://github.com/open-policy-agent/envoy-plugin/actions/workflows/checks.yaml/badge.svg?branch=main)](https://github.com/open-policy-agent/envoy-plugin/actions) [![Go Report Card](https://goreportcard.com/badge/github.com/open-policy-agent/envoy-plugin)](https://goreportcard.com/report/github.com/open-policy-agent/envoy-plugin)
 
 This repository contains an extended version of OPA (**OPA-Envoy**) that allows you to enforce OPA policies with Envoy.
 
 ## Issue Management
 
-Use [GitHub Issues](https://github.com/open-policy-agent/opa-envoy-plugin/issues) to request features or file bugs.
+Use [GitHub Issues](https://github.com/open-policy-agent/envoy-plugin/issues) to request features or file bugs.
 
 ## Examples with Envoy-based service meshes
 
@@ -26,6 +26,23 @@ control policies with Envoy _without_ modifying your microservice.
 More information about the OPA-Envoy plugin including performance benchmarks, debugging tips, detailed usage examples
 can be found in the [OPA documentation](https://www.openpolicyagent.org/docs/envoy).
 
+## ClaimsCortex Integration Example
+
+This plugin can be used to enforce authorization policies for the ClaimsCortex PDF-to-ESX conversion system. ClaimsCortex processes insurance claim PDFs and converts them to Xactimate ESX format, requiring tenant isolation and job access control.
+
+**Example Use Case:** Enforce tenant-based access control for ClaimsCortex API endpoints:
+- `/api/jobs/*` - Job access control (users can only access jobs from their tenant)
+- `/api/pdf2esx/*` - PDF conversion endpoint authorization
+- `/api/estimate/*` - Estimate job processing authorization
+
+See `examples/grpc/policy.rego` for ClaimsCortex-specific authorization policies that validate tenant IDs from request headers and ensure users can only access jobs belonging to their organization.
+
+**Key Features for ClaimsCortex:**
+- Tenant isolation via `x-tenant-id` header validation
+- Job ownership verification against Azure SQL Database
+- Rate limiting per tenant for PDF conversion operations
+- Policy-based access control without modifying FastAPI service code
+
 ## Quick Start
 
 This section assumes you are testing with Envoy v1.10.0 or later.
@@ -39,7 +56,7 @@ This section assumes you are testing with Envoy v1.10.0 or later.
 1. Install OPA-Envoy.
 
     ```bash
-    kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/opa-envoy-plugin/main/quick_start.yaml
+    kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/envoy-plugin/main/quick_start.yaml
     ```
 
     The `quick_start.yaml` manifest defines the following resources:
@@ -194,3 +211,5 @@ Finally commit all changes to the repository.
 ## Maintainers
 
 Please see the [MAINTAINERS.md](./MAINTAINERS.md) file for maintainer details.
+#   e n v o y  
+ 
