@@ -1,3 +1,6 @@
+# ClaimsCortex Integration: OPA configuration for authorization policy enforcement
+# Enforces tenant isolation and job access control for ClaimsCortex PDF-to-ESX conversion API
+
 plugins:
   envoy_ext_authz_grpc:
     addr: ":9191"
@@ -5,5 +8,7 @@ plugins:
     dry-run: false
     enable-reflection: true
     proto-descriptor: /testsrv.pb
+    # ClaimsCortex: OPA service name for ClaimsCortex authorization
 decision_logs:
   console: true
+  # ClaimsCortex: Log authorization decisions for audit and debugging

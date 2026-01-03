@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# This script is used to generate TLS certs that can be used with opa-envoy-plugin built
+# This script is used to generate TLS certs that can be used with envoy-plugin built
 # with Go 1.15+. (That version of Go declines CN=<domain name> for server identification,
 # but requires proper SNI settings, using subjectAltName (SAN).
 #

@@ -50,9 +50,9 @@ import (
 
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/open-policy-agent/opa-envoy-plugin/envoyauth"
-	internal_util "github.com/open-policy-agent/opa-envoy-plugin/internal/util"
-	"github.com/open-policy-agent/opa-envoy-plugin/opa/decisionlog"
+	"github.com/open-policy-agent/envoy-plugin/envoyauth"
+	internal_util "github.com/open-policy-agent/envoy-plugin/internal/util"
+	"github.com/open-policy-agent/envoy-plugin/opa/decisionlog"
 )
 
 const (

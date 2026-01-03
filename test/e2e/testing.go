@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/open-policy-agent/opa-envoy-plugin/internal"
-	"github.com/open-policy-agent/opa-envoy-plugin/plugin"
+	"github.com/open-policy-agent/envoy-plugin/internal"
+	"github.com/open-policy-agent/envoy-plugin/plugin"
 	"github.com/open-policy-agent/opa/v1/plugins"
 	"github.com/open-policy-agent/opa/v1/plugins/logs"
 	"github.com/open-policy-agent/opa/v1/storage"

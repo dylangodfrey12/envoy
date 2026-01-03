@@ -85,7 +85,7 @@ generate:
 
 .PHONY: build
 build: generate
-	$(GO) build $(GO_TAGS) -o $(BIN) -ldflags $(LDFLAGS) ./cmd/opa-envoy-plugin/...
+	$(GO) build $(GO_TAGS) -o $(BIN) -ldflags $(LDFLAGS) ./cmd/envoy-plugin/...
 
 .PHONY: build-darwin
 build-darwin:

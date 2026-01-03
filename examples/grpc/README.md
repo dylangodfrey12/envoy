@@ -2,8 +2,8 @@
 
 The docker-compose.yaml file defines three services:
 1. testsrv, a gRPC server used for testing, created by [fullstorydev](https://github.com/fullstorydev/grpcui/tree/master/testing/cmd/testsvr)
-2. opa-envoy-plugin, equipped with the descriptor set for testsrv
-3. Envoy, configured to use opa-envoy-plugin as ext_authz service, using the v3 API,
+2. envoy-plugin, equipped with the descriptor set for testsrv
+3. Envoy, configured to use envoy-plugin as ext_authz service, using the v3 API,
    and including the request payloads _as bytes_:
    ```yaml
    - name: envoy.ext_authz

@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	ext_authz "github.com/envoyproxy/go-control-plane/envoy/service/auth/v3"
-	internal_util "github.com/open-policy-agent/opa-envoy-plugin/internal/util"
+	internal_util "github.com/open-policy-agent/envoy-plugin/internal/util"
 	"github.com/open-policy-agent/opa/v1/logging"
 	"github.com/open-policy-agent/opa/v1/util"
 	"google.golang.org/protobuf/reflect/protoregistry"

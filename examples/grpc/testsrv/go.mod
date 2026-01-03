@@ -1,4 +1,4 @@
-module github.com/open-policy-agent/opa-envoy-plugin/examples/grpc/testsrv
+module github.com/open-policy-agent/envoy-plugin/examples/grpc/testsrv
 
 go 1.18
 

@@ -45,10 +45,10 @@ LINE="See the OPA ${TAG_NAME} release notes."
 echo -e "${LINE}" >> "${RELEASE_NOTES}"
 
 # Update or create a release on github
-if gh release view "${TAG_NAME}" --repo open-policy-agent/opa-envoy-plugin > /dev/null; then
+if gh release view "${TAG_NAME}" --repo open-policy-agent/envoy-plugin > /dev/null; then
     # Occurs when the tag is created via GitHub UI w/ a release
-    gh release upload "${TAG_NAME}" "${ASSETS[@]}" --repo open-policy-agent/opa-envoy-plugin
+    gh release upload "${TAG_NAME}" "${ASSETS[@]}" --repo open-policy-agent/envoy-plugin
 else
     # Create a draft release
-    gh release create "${TAG_NAME}" "${ASSETS[@]}" -F ${RELEASE_NOTES} --draft --title "${TAG_NAME}" --repo open-policy-agent/opa-envoy-plugin
+    gh release create "${TAG_NAME}" "${ASSETS[@]}" -F ${RELEASE_NOTES} --draft --title "${TAG_NAME}" --repo open-policy-agent/envoy-plugin
 fi
